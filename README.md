@@ -1,4 +1,5 @@
 # Tiny Python CLI Calculator
+# @author: bbsee
 
 A simple command-line calculator built in Python that performs basic arithmetic operations.
 
@@ -138,10 +139,11 @@ python3 -m pytest tests/ -v
 │   └── main()              # CLI entry point
 ├── tests/
 │   └── test_calculator.py  # Test suite (19 tests)
-│       ├── TestCalculate   # Positive tests for operations
-│       ├── TestCLI         # CLI integration tests
-│       ├── TestNegativeCoverage     # Edge cases & error handling
-│       └── TestBrokenImplementationDetection  # AC-2 negative tests
+│       ├── TestCalculate   # Positive tests for operations (8 tests)
+│       ├── TestCLI         # CLI integration tests (1 test)
+│       ├── TestEdgeCases   # Edge cases & error handling (6 tests)
+│       ├── TestLargeNumbers # Large/small number tests (3 tests)
+│       └── TestCLIErrorHandling # CLI error handling (2 tests)
 ├── requirements.txt        # Python dependencies (pytest)
 ├── README.md              # This file
 └── .gitignore            # Git ignore patterns
