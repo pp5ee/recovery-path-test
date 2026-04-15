@@ -79,3 +79,38 @@ class TestEdgeCases:
             calculate(10, '^', 5)
         with pytest.raises(ValueError):
             calculate(10, 'invalid', 5)
+
+
+class TestLargeNumbers:
+    """Tests for large number handling."""
+
+    def test_large_numbers(self):
+        assert calculate(1e15, '+', 1e15) == 2e15
+        assert calculate(1e15, '*', 2) == 2e15
+
+    def test_small_numbers(self):
+        assert calculate(1e-10, '+', 1e-10) == 2e-10
+        # Use approximate comparison due to floating point precision
+        result = calculate(1e-10, '*', 1e-10)
+        assert abs(result - 1e-20) < 1e-21
+
+    def test_floating_point_precision(self):
+        # Test that floating point arithmetic maintains reasonable precision
+        result = calculate(0.1, '+', 0.2)
+        assert abs(result - 0.3) < 1e-10
+
+
+class TestCLIErrorHandling:
+    """Tests for CLI error handling."""
+
+    def test_missing_arguments(self, capsys, monkeypatch):
+        monkeypatch.setattr(sys, 'argv', ['calculator.py', '5', '+'])
+        from calculator import main
+        with pytest.raises(SystemExit):
+            main()
+
+    def test_invalid_number_format(self, capsys, monkeypatch):
+        monkeypatch.setattr(sys, 'argv', ['calculator.py', 'abc', '+', '5'])
+        from calculator import main
+        with pytest.raises(SystemExit):
+            main()
