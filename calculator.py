@@ -5,7 +5,6 @@ import sys
 import argparse
 import operator
 
-# Module-level operations dict (created once, not on every call)
 _OPERATIONS = {
     '+': operator.add,
     '-': operator.sub,
@@ -15,7 +14,6 @@ _OPERATIONS = {
 
 
 def calculate(a: float, operator_str: str, b: float) -> float:
-    """Perform basic arithmetic operation."""
     if operator_str not in _OPERATIONS:
         raise ValueError(f"Unknown operator: {operator_str}")
 
