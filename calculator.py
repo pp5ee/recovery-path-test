@@ -3,25 +3,23 @@
 
 import sys
 import argparse
+import operator
+
+# Module-level operations dict (created once, not on every call)
+_OPERATIONS = {
+    '+': operator.add,
+    '-': operator.sub,
+    '*': operator.mul,
+    '/': operator.truediv,
+}
 
 
-def calculate(a: float, operator: str, b: float) -> float:
+def calculate(a: float, operator_str: str, b: float) -> float:
     """Perform basic arithmetic operation."""
-    operations = {
-        '+': lambda x, y: x + y,
-        '-': lambda x, y: x - y,
-        '*': lambda x, y: x * y,
-        '/': lambda x, y: x / y if y != 0 else None,
-    }
+    if operator_str not in _OPERATIONS:
+        raise ValueError(f"Unknown operator: {operator_str}")
 
-    if operator not in operations:
-        raise ValueError(f"Unknown operator: {operator}")
-
-    result = operations[operator](a, b)
-    if result is None:
-        raise ZeroDivisionError("Cannot divide by zero")
-
-    return result
+    return _OPERATIONS[operator_str](a, b)
 
 
 def main():
