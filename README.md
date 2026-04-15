@@ -40,7 +40,7 @@ python3 calculator.py <operand1> <operator> <operand2>
 - `*` - Multiplication
 - `/` - Division
 
-### Examples
+### CLI Examples
 
 ```bash
 # Addition
@@ -62,6 +62,42 @@ python3 calculator.py 10 / 2
 # Decimal results
 python3 calculator.py 7 / 2
 # Output: 3.5
+```
+
+### Library Usage (Code Snippets)
+
+You can also use the calculator as a Python module in your code:
+
+```python
+# Import the calculate function
+from calculator import calculate
+
+# Basic operations
+result = calculate(10, '+', 5)    # Returns: 15.0
+result = calculate(10, '-', 5)    # Returns: 5.0
+result = calculate(10, '*', 5)    # Returns: 50.0
+result = calculate(10, '/', 5)    # Returns: 2.0
+
+# Handle errors
+try:
+    result = calculate(10, '/', 0)
+except ZeroDivisionError as e:
+    print(f"Error: {e}")  # Output: Error: Cannot divide by zero
+
+try:
+    result = calculate(10, '^', 5)
+except ValueError as e:
+    print(f"Error: {e}")  # Output: Error: Unknown operator: ^
+
+# Use in scripts
+def add_numbers(a, b):
+    return calculate(a, '+', b)
+
+def compute_total(items):
+    total = 0
+    for price in items:
+        total = calculate(total, '+', price)
+    return total
 ```
 
 ### Error Handling
@@ -98,11 +134,25 @@ python3 -m pytest tests/ -v
 ```
 .
 ├── calculator.py           # Main CLI calculator implementation
+│   ├── calculate(a, operator, b)  # Core function for arithmetic
+│   └── main()              # CLI entry point
 ├── tests/
-│   └── test_calculator.py  # Test suite with positive and negative tests
-├── requirements.txt        # Python dependencies
-└── README.md              # This file
+│   └── test_calculator.py  # Test suite (19 tests)
+│       ├── TestCalculate   # Positive tests for operations
+│       ├── TestCLI         # CLI integration tests
+│       ├── TestNegativeCoverage     # Edge cases & error handling
+│       └── TestBrokenImplementationDetection  # AC-2 negative tests
+├── requirements.txt        # Python dependencies (pytest)
+├── README.md              # This file
+└── .gitignore            # Git ignore patterns
 ```
+
+### File Descriptions
+
+- **calculator.py**: Main implementation with `calculate()` function and CLI interface
+- **tests/test_calculator.py**: Comprehensive test suite covering positive and negative cases
+- **requirements.txt**: Contains `pytest>=7.0.0` for running tests
+- **README.md**: Complete documentation with usage examples and code snippets
 
 ## Development
 
