@@ -1,3 +1,4 @@
+# @author: bbsee
 """Test suite for CLI calculator."""
 
 import pytest

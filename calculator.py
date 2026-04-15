@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# @author: bbsee
 """Tiny Python CLI Calculator."""
 
 import sys
